@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Node/Next.js
+node_modules/
+frontend/.next/
+frontend/.env.local
+
+# Python/FastAPI
+backend/.venv/
+backend/__pycache__/
+**/__pycache__/
+*.pyc
+backend/.env
+
+# Misc
+.env
