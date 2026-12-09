@@ -4,8 +4,8 @@ A full-stack application for tracking assets with real-time price updates.
 
 ## Features
 
-- Real-time price updates for BTC and ETH
-- Individual price refresh functionality
+- Live USD prices for any crypto symbol via the free CoinGecko API (BTC, ETH, SOL, ADA, …); unknown symbols fall back to a manually entered price
+- Individual price refresh functionality (60s server-side cache to respect API rate limits)
 - Favorites system
 - Responsive design
 - Error handling and loading states
