@@ -10,15 +10,23 @@ interface AssetCardProps {
   isRefreshing?: boolean;
 }
 
+function formatVolume(v: number): string {
+  if (v >= 1e9) return `$${(v / 1e9).toFixed(2)}B`;
+  if (v >= 1e6) return `$${(v / 1e6).toFixed(2)}M`;
+  if (v >= 1e3) return `$${(v / 1e3).toFixed(2)}K`;
+  return `$${v.toFixed(0)}`;
+}
+
 const AssetCard = ({ asset, onToggleFavorite, onRefreshPrice, isRefreshing = false }: AssetCardProps) => {
-  const priceChange = Math.random() > 0.5 ? 1 : -1;
-  const changePercent = (Math.random() * 10).toFixed(2);
-  const isPositive = priceChange > 0;
+  const hasChange = asset.change24h !== null && asset.change24h !== undefined;
+  const change = asset.change24h ?? 0;
+  const isPositive = change >= 0;
+  const hasVolume = asset.volume24h !== null && asset.volume24h !== undefined;
 
   return (
     <div className="group relative bg-card rounded-lg border border-border hover:border-primary/50 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-5 transition-opacity duration-300" />
-      
+
       <div className="relative p-6">
         <div className="flex items-start justify-between mb-4">
           <div className="flex-1">
@@ -65,30 +73,34 @@ const AssetCard = ({ asset, onToggleFavorite, onRefreshPrice, isRefreshing = fal
                 </Button>
               )}
             </div>
-            <div
-              className={cn(
-                "flex items-center gap-1 px-2 py-1 rounded-md text-sm font-medium",
-                isPositive
-                  ? "bg-success/10 text-success"
-                  : "bg-destructive/10 text-destructive"
-              )}
-            >
-              {isPositive ? (
-                <TrendingUp className="h-4 w-4" />
-              ) : (
-                <TrendingDown className="h-4 w-4" />
-              )}
-              <span>{isPositive ? '+' : '-'}{changePercent}%</span>
-            </div>
+            {hasChange && (
+              <div
+                className={cn(
+                  "flex items-center gap-1 px-2 py-1 rounded-md text-sm font-medium",
+                  isPositive
+                    ? "bg-success/10 text-success"
+                    : "bg-destructive/10 text-destructive"
+                )}
+              >
+                {isPositive ? (
+                  <TrendingUp className="h-4 w-4" />
+                ) : (
+                  <TrendingDown className="h-4 w-4" />
+                )}
+                <span>{isPositive ? '+' : ''}{change.toFixed(2)}%</span>
+              </div>
+            )}
           </div>
         </div>
 
-        <div className="mt-4 pt-4 border-t border-border/50">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span>24h Volume</span>
-            <span className="font-medium">${(Math.random() * 1000000).toFixed(0)}M</span>
+        {hasVolume && (
+          <div className="mt-4 pt-4 border-t border-border/50">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span>24h Volume</span>
+              <span className="font-medium">{formatVolume(asset.volume24h as number)}</span>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

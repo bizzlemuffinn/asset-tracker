@@ -7,6 +7,8 @@ export interface Asset {
   name: string;
   symbol: string;
   currentPrice: number;
+  change24h?: number | null;
+  volume24h?: number | null;
   isFavorite: boolean;
   createdAt?: string;
   updatedAt?: string;

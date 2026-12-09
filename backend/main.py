@@ -7,7 +7,7 @@ import logging
 
 from routes.assets import router as assets_router
 from routes.favorites import router as favorites_router
-from db import Base, engine
+from db import Base, engine, ensure_schema
 
 
 load_dotenv()
@@ -68,6 +68,7 @@ def health():
 def on_startup():
   try:
     Base.metadata.create_all(bind=engine)
+    ensure_schema()
   except Exception:
     raise
   logging.getLogger("uvicorn").info(
