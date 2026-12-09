@@ -84,7 +84,11 @@ npm run dev
 - `GET /favorites` - Get favorite assets
 - `GET /health` - Health check
 
-## Deployment
+## Live Demo
 
-- **Frontend**: [https://asset-tracker-5uzs5yjm6-kashishpadhiar11s-projects.vercel.app](https://asset-tracker-5uzs5yjm6-kashishpadhiar11s-projects.vercel.app)
-- **Backend API**: [https://asset-tracker-kk7q.onrender.com](https://asset-tracker-kk7q.onrender.com)
+- **Frontend**: https://asset-tracker-kashishpadhiar11s-projects.vercel.app
+- **Backend API**: https://asset-tracker-kk7q.onrender.com (docs at `/docs`)
+
+> Note: the backend runs on Render's free tier, which sleeps after inactivity.
+> The first request after a while can take ~50s to cold-start — reload once and
+> it responds instantly.
