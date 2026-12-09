@@ -9,7 +9,11 @@ COINGECKO_MARKETS_URL = "https://api.coingecko.com/api/v3/coins/markets"
 
 # Simple in-memory price cache so repeated dashboard refreshes don't hammer the
 # free (unauthenticated, rate-limited) CoinGecko API. symbol -> (price, ts).
-_CACHE_TTL_SECONDS = 60
+# Successful prices are cached longer; failures (rate limits, transient errors)
+# are cached only briefly so one throttled call doesn't blank a symbol for a
+# full minute.
+_SUCCESS_TTL_SECONDS = 60
+_FAILURE_TTL_SECONDS = 10
 _price_cache: dict[str, tuple[Optional[float], float]] = {}
 
 
@@ -27,8 +31,10 @@ async def fetch_price_coingecko(symbol: str) -> Optional[float]:
     return None
 
   cached = _price_cache.get(key)
-  if cached and (time.monotonic() - cached[1]) < _CACHE_TTL_SECONDS:
-    return cached[0]
+  if cached:
+    ttl = _SUCCESS_TTL_SECONDS if cached[0] is not None else _FAILURE_TTL_SECONDS
+    if (time.monotonic() - cached[1]) < ttl:
+      return cached[0]
 
   price: Optional[float] = None
   try:
