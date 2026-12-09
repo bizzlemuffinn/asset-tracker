@@ -13,5 +13,14 @@ backend/__pycache__/
 *.pyc
 backend/.env
 
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Env backups / secrets
+.env.backup*
+*.env.backup*
+
 # Misc
 .env

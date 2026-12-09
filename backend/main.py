@@ -22,14 +22,26 @@ if origins_env:
 else:
   allow_origins = [os.getenv("FRONTEND_ORIGIN", "http://localhost:3000")]
 
-app.add_middleware(
-  CORSMiddleware,
-  allow_origins=["*"] if allow_all_cors else allow_origins,
-  allow_credentials=True,
-  allow_methods=["*"],
-  allow_headers=["*"],
-  allow_origin_regex=origin_regex_env if not allow_all_cors else None,
-)
+# Browsers reject the wildcard-origin + credentials combination, and reflecting
+# every origin with credentials enabled is unsafe. Only allow credentials when
+# origins are explicitly listed.
+if allow_all_cors:
+  app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+  )
+else:
+  app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allow_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+    allow_origin_regex=origin_regex_env,
+  )
 
 app.include_router(assets_router, prefix="/api")
 app.include_router(favorites_router, prefix="/api")
