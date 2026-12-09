@@ -5,6 +5,7 @@ A full-stack application for tracking assets with real-time price updates.
 ## Features
 
 - Live USD prices for any crypto symbol via the free CoinGecko API (BTC, ETH, SOL, ADA, …); unknown symbols fall back to a manually entered price
+- Live 24h price change % and trading volume per asset (from CoinGecko's markets endpoint), hidden when unavailable
 - Individual price refresh functionality (60s server-side cache to respect API rate limits)
 - Favorites system
 - Responsive design
@@ -89,6 +90,8 @@ npm run dev
 - **Frontend**: https://asset-tracker-kashishpadhiar11s-projects.vercel.app
 - **Backend API**: https://asset-tracker-kk7q.onrender.com (docs at `/docs`)
 
-> Note: the backend runs on Render's free tier, which sleeps after inactivity.
-> The first request after a while can take ~50s to cold-start — reload once and
-> it responds instantly.
+> **First load is slow (~50s).** The backend runs on Render's free tier, which
+> spins down when idle. The first request after a period of inactivity — e.g.
+> opening the demo fresh — has to cold-start the server and can take ~50 seconds,
+> during which prices may appear blank. Give it a moment or reload once; every
+> request after that responds instantly.
